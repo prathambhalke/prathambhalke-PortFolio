@@ -1,98 +1,108 @@
 import React from "react";
-import PortFolio from "../assets/PortFoilo.png";
-import ViteKart from "../assets/ViteKart.png";
-import Spotify from "../assets/Spotify.png";
-import SnakeGame from "../assets/SnakeGame.png";
-import GAPP from "../assets/GAPP.png";
-import WhetherApp from "../assets/WhetherApp.png";
-import BrickBreak from "../assets/BrickBreak.png";
-import ShadowGen from "../assets/ShadowGen.png";
+
+// To show a demo button, add a `demoLink` to the project.
+const projects = [
+  {
+    title: "Sharp Kitchen Online Showroom",
+    label: "HMX Media",
+    description:
+      "An interactive 3D product showroom that runs in the browser on desktop and mobile, with a catalog served by a Node.js backend.",
+    stack: "React, Redux, WebGL, Node.js, Express, MongoDB",
+    caseStudyLink: "https://www.hmxmedia.com/case-studies/sharp-kitchen/",
+  },
+  {
+    title: "Google Drive Clone",
+    label: "Full stack",
+    description:
+      "A file manager with upload, sharing, sign-in and access permissions.",
+    stack: "React, TypeScript, Node.js, Express, Multer",
+    codeLink: "https://github.com/prathambhalke/Google-Drive-Clone",
+  },
+  {
+    title: "Dev Spotter",
+    label: "Frontend",
+    description:
+      "A GitHub profile finder built with the Next.js App Router and server-side rendering.",
+    stack: "Next.js, TypeScript, React Query, Tailwind CSS",
+    demoLink:
+      "https://dev-spotter-git-master-prathameshbhalkes-projects.vercel.app",
+    codeLink: "https://github.com/prathambhalke/dev-spotter",
+  },
+  {
+    title: "Book-O-Pedia",
+    label: "Full stack",
+    description:
+      "A library manager to add, edit and remove books, with a paginated table.",
+    stack: "React, TypeScript, Node.js, Express, MongoDB",
+    codeLink: "https://github.com/prathambhalke/Book-O-Pedia",
+  },
+];
+
+const ProjectLink = ({ href, title, children }) => (
+  <a
+    href={href}
+    target="_blank"
+    rel="noreferrer"
+    aria-label={`${children}: ${title}`}
+    className="font-bold underline underline-offset-4 decoration-orange-500 hover:text-orange-400 duration-200"
+  >
+    {children}
+  </a>
+);
 
 const Projects = () => {
-  const projects = [
-    {
-      id: 1,
-      image: ViteKart,
-      demoLink: "#",
-      codeLink: "https://github.com/prathambhalke/Vite-Kart",
-    },
-    {
-      id: 2,
-      image: GAPP,
-      demoLink: "https://gapptrendzz.netlify.app/",
-      codeLink: "https://github.com/amanmulani09/gapp-trendzz",
-    },
-    {
-      id: 3,
-      image: Spotify,
-      demoLink: "https://prathams-spotify.netlify.app",
-      codeLink: "https://github.com/prathambhalke/Spotify-Clone",
-    },
-    {
-      id: 4,
-      image: SnakeGame,
-      demoLink: "https://glowing-profiterole-a5e3e6.netlify.app",
-      codeLink: "https://github.com/prathambhalke/Snake_game",
-    },
-
-    {
-      id: 5,
-      image: BrickBreak,
-      demoLink: "https://brickbreaker-by-prathamesh.netlify.app",
-      codeLink: "https://github.com/prathambhalke/Brick_Breaker-master",
-    },
-    {
-      id: 6,
-      image: ShadowGen,
-      demoLink:
-        "https://codesandbox.io/s/github/prathambhalke/Box-Shadow-Generator",
-      codeLink: "https://github.com/prathambhalke/Box-Shadow-Generator",
-    },
-  ];
-
   return (
     <div
       name="Projects"
-      className="bg-gradient-to-b from-black to-gray-800 pt-[20%] w-full sm:h-screen md:h-screen text-white"
+      className="w-full py-24 bg-gradient-to-b from-black to-gray-800 text-white"
     >
-      <div className="max-w-screen-lg p-2 mx-auto flex flex-col justify-center w-full h-full">
-        <div className="pb-8">
-          <p className="text-4xl font-bold inline border-b-4 border-gray-500">
-            Projects
-          </p>
+      <div className="max-w-screen-lg px-6 lg:px-4 mx-auto">
+        <h2 className="text-4xl font-bold inline border-b-4 border-gray-500">
+          Projects
+        </h2>
 
-          <p className="py-6">Check out some of my work right here</p>
-        </div>
-
-        <div className="grid sm-grid-cols-2 md:grid-cols-3 gap-8 px-12 sm:px-0">
-          {projects.map(({ id, image, demoLink, codeLink }) => {
-            return (
-              <div key={id} className="shadow-md shadow-gray-600 rounded-lg">
-                <a href={demoLink} target="_blank">
-                  <img
-                    src={image}
-                    alt="project-images"
-                    className="rounded-md duration-200 hover:scale-105"
-                  />
-                </a>
-
-                <div className="flex items-center justify-center">
-                  <button className="w-1/2 px-6 py-3 m-4 duration-200 hover:scale-105 hover:text-orange-500">
-                    {" "}
-                    <a href={demoLink} target="_blank">
+        <div className="grid md:grid-cols-2 gap-8 mt-14">
+          {projects.map(
+            ({ title, label, description, stack, caseStudyLink, demoLink, codeLink }) => (
+              <article
+                key={title}
+                className="flex flex-col shadow-md shadow-gray-600 rounded-lg p-6"
+              >
+                <p className="text-orange-400">{label}</p>
+                <h3 className="text-2xl font-bold mt-1">{title}</h3>
+                <p className="text-lg text-gray-300 mt-3">{description}</p>
+                <p className="text-gray-400 mt-3 mb-6">{stack}</p>
+                <div className="flex gap-6 mt-auto">
+                  {caseStudyLink && (
+                    <ProjectLink href={caseStudyLink} title={title}>
+                      Case study
+                    </ProjectLink>
+                  )}
+                  {demoLink && (
+                    <ProjectLink href={demoLink} title={title}>
                       Demo
-                    </a>
-                  </button>
-                  <button className="w-1/2 px-6 py-3 m-4 duration-200 hover:scale-105 hover:text-orange-500">
-                    <a href={codeLink} target="_blank">
+                    </ProjectLink>
+                  )}
+                  {codeLink && (
+                    <ProjectLink href={codeLink} title={title}>
                       Code
-                    </a>
-                  </button>
+                    </ProjectLink>
+                  )}
                 </div>
-              </div>
-            );
-          })}
+              </article>
+            )
+          )}
         </div>
+
+        <p className="mt-10 text-lg text-gray-300">
+          More on{" "}
+          <ProjectLink
+            href="https://github.com/prathambhalke?tab=repositories"
+            title="all repositories"
+          >
+            GitHub
+          </ProjectLink>
+        </p>
       </div>
     </div>
   );
