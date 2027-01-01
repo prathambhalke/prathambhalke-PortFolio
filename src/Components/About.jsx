@@ -4,35 +4,27 @@ const About = () => {
   return (
     <div
       name="About"
-      className="w-full sm:h-screen bg-gradient-to-b py-[15%] from-gray-800 to-black text-white"
+      className="w-full bg-gradient-to-b py-24 from-gray-800 to-black text-white"
     >
-      <div className="max-w-screen-lg p-4 mx-auto flex flex-col justify-center w-full h-full">
-        <div className=" sm:mt-10">
-          <p className="text-4xl font-bold inline border-b-4 border-gray-500">
-            About
-          </p>
-        </div>
-        <p className="text-xl mt-20">
-          I'm{" "}
-          <span className="text-orange-400 text-1xl">frontend Developer</span>{" "}
-          from Maharashtra, India, I build apps with a focus on{" "}
-          <span className="text-orange-400 text-1xl">
-            React, Redux, JavaScript
-          </span>{" "}
-          I enjoy turning complex problems into simple, beautiful and intuitive
-          designs. A Software Engineer, who loves to solve problems.
+      <div className="max-w-screen-lg px-6 lg:px-4 mx-auto">
+        <h2 className="text-4xl font-bold inline border-b-4 border-gray-500">
+          About
+        </h2>
+
+        <p className="text-xl leading-relaxed mt-14 max-w-3xl">
+          I'm a frontend engineer who builds fast, accessible interfaces with{" "}
+          <span className="text-orange-400">React, TypeScript and Next.js</span>
+          . At HMX Media I worked on real-time{" "}
+          <span className="text-orange-400">3D product experiences</span> that
+          let people explore a product in the browser, on desktop and mobile.
         </p>
 
-        <br />
-
-        <p className="text-xl">
-          I am having an experience of building high-performing, responsive,
-          beautiful web applications to deliver a unique, intuitive user
-          experience that works, also keen interest in UI/UX with some nice
-          designing skills. I am a well-trained a teammate who loves to share
-          ideas and prioritizes communication in order to achieve goals within
-          the set deadlines. I enjoy being challenged and working on projects
-          that require me to step outside of my comfort zone.
+        <p className="text-xl leading-relaxed mt-8 max-w-3xl">
+          Before that I built a drag-and-drop{" "}
+          <span className="text-orange-400">conversational bot builder</span>{" "}
+          for web, WhatsApp and Messenger. Today I work on reusable components
+          tested with Jest and React Testing Library, and I use AI-assisted
+          development with Claude.
         </p>
       </div>
     </div>

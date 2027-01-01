@@ -1,58 +1,44 @@
 import React from "react";
-import blog1 from "../assets/blog-1.jpg"
-import blog2 from "../assets/blog-2.jpg"
-import blogs from "../assets/blog-3.png"
+import blog1 from "../assets/blog-1.jpg";
+import blog2 from "../assets/blog-2.jpg";
+
+const blogs = [
+  {
+    title: "Nullish coalescing operator",
+    image: blog1,
+    link: "https://medium.com/@prathameshbhalke125/nullish-coalescing-operator-6cdfff384c57",
+  },
+  {
+    title: "Currying in JavaScript",
+    image: blog2,
+    link: "https://medium.com/@prathameshbhalke125/currying-in-javascript-9be9dc23d57c",
+  },
+];
 
 const Blogs = () => {
-  const projects = [
-    {
-      id: 1,
-      image: blog1,
-      demoLink: "https://medium.com/@prathameshbhalke125/nullish-coalescing-operator-6cdfff384c57",
-    },
-    {
-      id: 2,
-      image: blog2,
-      demoLink: "https://medium.com/@prathameshbhalke125/currying-in-javascript-9be9dc23d57c",
-    },
-  ];
-
   return (
     <div
       name="Blogs"
-      className="w-full sm:h-screen h-screen bg-gradient-to-b from-black to-gray-800 p-4 pt-24  text-white"
+      className="w-full py-24 bg-gradient-to-b from-gray-800 to-black text-white"
     >
-      <div className="max-w-screen-lg p-2 mx-auto flex flex-col justify-center w-full h-full">
-        <div className="pb-8">
-          <p className="text-4xl font-bold inline border-b-4 border-gray-500">
-            Blogs
-          </p>
+      <div className="max-w-screen-lg px-6 lg:px-4 mx-auto">
+        <h2 className="text-4xl font-bold inline border-b-4 border-gray-500">
+          Blogs
+        </h2>
 
-          <p className="py-6">Check out some of my Blogs right here</p>
-        </div>
-
-        <div className="grid sm-grid-cols-2 md:grid-cols-3 gap-8 px-12 sm:px-0">
-          {projects.map(({ id, image, demoLink }) => {
-            return (
-              <div key={id} className="shadow-md shadow-gray-600 rounded-lg">
-                <a href={demoLink} target="_blank">
-                  <img
-                    src={image}
-                    alt="Blog-images"
-                    className="rounded-md duration-200 hover:scale-105"
-                  />
-                </a>
-                <div className="flex items-center justify-center">
-                  <button className="w-1/2 px-6 py-3 m-4 duration-200 hover:scale-105 hover:text-orange-500">
-                    {" "}
-                    <a href={demoLink} target="_blank">
-                      Open
-                    </a>
-                  </button>
-                </div>
-              </div>
-            );
-          })}
+        <div className="grid sm:grid-cols-2 gap-8 mt-14 max-w-3xl">
+          {blogs.map(({ title, image, link }) => (
+            <a
+              key={title}
+              href={link}
+              target="_blank"
+              rel="noreferrer"
+              className="block shadow-md shadow-gray-600 rounded-lg overflow-hidden hover:text-orange-400 duration-200"
+            >
+              <img src={image} alt="" width="1024" height="635" loading="lazy" />
+              <h3 className="text-xl font-bold p-5">{title}</h3>
+            </a>
+          ))}
         </div>
       </div>
     </div>

@@ -1,75 +1,24 @@
-import React from 'react'
-import { FaGithub, FaLinkedin, FaTwitter } from 'react-icons/fa'
-import { AiOutlineMail } from 'react-icons/ai'
-import { BsPersonLinesFill } from 'react-icons/bs'
+import React from "react";
+import { socialLinks } from "../socialLinks";
 
 const SocialLinks = () => {
-    let social = [
-        {
-            id: 1,
-            color: "bg-blue-600",
-            child: (
-                <>
-                    Linkedin <FaLinkedin size={30} className="ml-2 text-white" />
-                </>
-            ),
-            link: "https://www.linkedin.com/in/prathameshb11"
-        },
-        {
-            id: 2,
-            color: "bg-gray-600",
-            child: (
-                <>
-                    Github <FaGithub size={30} className="ml-2 text-white" />
-                </>
-            ),
-            link: "https://github.com/prathambhalke"
-        },
-        {
-            id: 3,
-            color: "bg-red-600",
-            child: (
-                <>
-                    Mail <AiOutlineMail size={30} className="ml-2 text-white" />
-                </>
-            ),
-            link: "mailto:bhalkeprathamesh11@gmail.com"
-        },
-        {
-            id: 4,
-            color: "bg-blue-500",
-            child: (
-                <>
-                    Twitter <FaTwitter size={30} className="ml-2 text-white" />
-                </>
-            ),
-            link: "https://twitter.com/prathambhalke"
-        },
-        {
-            id: 5,
-            color: "bg-green-500",
-            child: (
-                <>
-                    Resume <BsPersonLinesFill size={30} className="ml-2 text-white" />
-                </>
-            ),
-            link: "https://drive.google.com/file/d/1n65gJbXbO1LS18M9wQdrJqJg_5hWrWZ4/view?usp=sharing"
-        }
-    ]
-    return (
-        <div>
-            <div className=" hidden lg:flex flex-col top-[35%] left-0 fixed">
-                <ul >
-                    {
-                        social.map(({ id, color, child, link }) => {
-                            return <li key={id} className={`flex justify-end items-center w-32 h-1/3 py-3 px-2 ml-[-65%] hover:rounded-md hover:ml-[-3%] duration-500 ${color} cursor-pointer`}><a className='flex text-white font-bold' href={link} download="true" target="_blank" >{child}</a></li>
+  return (
+    <ul className="hidden xl:block fixed top-[35%] left-0 z-10">
+      {socialLinks.map(({ name, Icon, color, link }) => (
+        <li key={name}>
+          <a
+            href={link}
+            target="_blank"
+            rel="noreferrer"
+            className={`flex justify-between items-center w-36 py-3 px-3 text-white font-bold -translate-x-24 hover:translate-x-0 focus:translate-x-0 hover:rounded-r-md duration-500 ${color}`}
+          >
+            {name}
+            <Icon size={28} aria-hidden="true" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+};
 
-                        })
-                    }
-                </ul>
-            </div>
-        </div>
-    )
-}
-
-export default SocialLinks
+export default SocialLinks;
